@@ -1,0 +1,21 @@
+question_id,difficulty,question,expected_doc_id,recall_at_k,precision_at_k,mrr,map,ndcg_at_k,faithfulness,answer_relevancy,token_f1,rouge_l,abstention_accuracy,retrieval_ms,generation_ms
+q01,easy,What is the self-attention mechanism in transformers and how does it compute attention scores?,transformer_architecture,1.0,1.0,1.0,1.0,1.0,0.9535,0.3,0.1961,0.0784,1.0,0.24,0.09
+q02,medium,How does multi-head attention improve the model's representation capacity compared to single-head attention?,transformer_architecture,1.0,0.6667,1.0,1.0,1.0,0.9298,0.3,0.3333,0.2281,1.0,0.14,0.07
+q03,medium,What role does positional encoding play in the transformer architecture and how is it implemented?,transformer_architecture,1.0,1.0,1.0,1.0,1.0,0.9118,0.3,0.1458,0.1042,1.0,0.11,0.04
+q04,medium,What is layer normalization and why is it preferred over batch normalization in transformers?,transformer_architecture,1.0,1.0,1.0,1.0,1.0,0.8919,0.3,0.2022,0.1124,1.0,0.1,0.04
+q05,easy,What are the main components of a transformer encoder block?,transformer_architecture,1.0,1.0,1.0,1.0,1.0,0.907,0.3,0.2041,0.1224,1.0,0.07,0.04
+q06,easy,What is a vector database and how does it differ from traditional relational databases?,vector_databases,1.0,1.0,1.0,1.0,1.0,0.9516,0.3,0.4923,0.2615,1.0,0.11,0.06
+q07,easy,How does cosine similarity measure the relationship between two vectors?,vector_databases,1.0,1.0,1.0,1.0,1.0,0.95,0.3,0.1895,0.1053,1.0,0.08,0.06
+q08,hard,Explain the HNSW indexing algorithm for approximate nearest neighbor search in vector databases.,vector_databases,1.0,1.0,1.0,1.0,1.0,0.9231,0.4615,0.1584,0.0792,1.0,0.12,0.07
+q09,easy,What are the primary use cases for vector databases in modern AI systems?,vector_databases,1.0,1.0,1.0,1.0,1.0,0.9516,0.3,0.3009,0.2124,1.0,0.08,0.05
+q10,hard,How does the IVF (Inverted File) index work for vector search and what are its key parameters?,vector_databases,1.0,1.0,1.0,1.0,1.0,0.8621,0.3,0.0964,0.0723,1.0,0.1,0.05
+q11,hard,How does Reciprocal Rank Fusion (RRF) combine dense vector search and sparse BM25 retrieval?,rag_architectures,1.0,0.6667,1.0,1.0,1.0,0.8333,0.3333,0.1429,0.0714,1.0,0.1,0.05
+q12,medium,What is the difference between Stage 1 candidate generation and Stage 2 reranking in two-stage RAG retrieval?,rag_architectures,1.0,0.6667,1.0,1.0,1.0,0.9403,0.3,0.1077,0.0769,1.0,0.1,0.14
+q13,medium,"What are the tradeoffs between fixed-size chunking, semantic chunking, and parent-child chunking?",rag_architectures,1.0,0.6667,1.0,1.0,1.0,0.9286,0.3,0.4783,0.3913,1.0,0.11,0.05
+q14,easy,Why must RAG evaluation separate retrieval diagnostics from generation diagnostics?,llm_evaluation,1.0,0.6667,1.0,1.0,1.0,0.9531,0.3,0.4211,0.4,1.0,0.1,0.04
+q15,medium,How do Token F1 and ROUGE-L complement LLM-as-a-judge metrics in CI pipelines?,llm_evaluation,0.0,0.0,0.0,0.0,0.0,0.95,0.3,0.0964,0.0723,1.0,0.08,0.05
+q16,hard,Why do production ML teams compute bootstrap confidence intervals and tail latency percentiles like p95?,llm_evaluation,1.0,0.3333,1.0,1.0,1.0,0.84,0.4,0.3279,0.1639,1.0,0.1,0.08
+q17,adversarial,What is the exact release date and pricing of Kubernetes 2.0?,,1.0,1.0,1.0,1.0,1.0,0.375,0.3,1.0,1.0,1.0,0.07,0.05
+q18,adversarial,How does PostgreSQL B-tree vacuuming reclaim dead tuples in MVCC transactions?,,1.0,1.0,1.0,1.0,1.0,0.125,0.3,1.0,1.0,1.0,0.08,0.05
+q19,adversarial,What chemotherapy dosage protocol is recommended for stage III melanoma?,,1.0,1.0,1.0,1.0,1.0,0.375,0.3,1.0,1.0,1.0,0.08,0.05
+q20,adversarial,Which UEFA Champions League team won the 1999 treble?,,1.0,1.0,1.0,1.0,1.0,0.25,0.3,1.0,1.0,1.0,0.06,0.04

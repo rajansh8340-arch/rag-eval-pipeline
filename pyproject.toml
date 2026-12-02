@@ -1,0 +1,14 @@
+[project]
+name = "rag-eval-pipeline"
+version = "1.0.0"
+description = "Production-grade, reproducible RAG & Evaluation Pipeline with Hybrid RRF, Reranking, Statistical CIs, and Streamlit Dashboard"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

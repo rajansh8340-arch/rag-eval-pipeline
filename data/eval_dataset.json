@@ -1,0 +1,142 @@
+[
+  {
+    "question_id": "q01",
+    "question": "What is the self-attention mechanism in transformers and how does it compute attention scores?",
+    "ground_truth_answer": "The self-attention mechanism allows each token in a sequence to attend to every other token by computing query, key, and value matrices from input embeddings. Attention scores are calculated as softmax(Q·K^T / √d_k) · V, where d_k is the key dimensionality and the scaling factor prevents gradient saturation.",
+    "expected_doc_id": "transformer_architecture",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "q02",
+    "question": "How does multi-head attention improve the model's representation capacity compared to single-head attention?",
+    "ground_truth_answer": "Multi-head attention runs multiple attention operations in parallel with different learned projection matrices, allowing the model to jointly attend to information from different representation subspaces at different positions. For example, one head might capture syntactic relationships while another focuses on semantic similarity.",
+    "expected_doc_id": "transformer_architecture",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "q03",
+    "question": "What role does positional encoding play in the transformer architecture and how is it implemented?",
+    "ground_truth_answer": "Positional encoding injects sequence position information into the model since transformers have no inherent notion of token order. The original implementation uses sinusoidal functions: PE(pos,2i) = sin(pos/10000^(2i/d_model)) and PE(pos,2i+1) = cos(pos/10000^(2i/d_model)), which allows the model to learn relative position attention.",
+    "expected_doc_id": "transformer_architecture",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "q04",
+    "question": "What is layer normalization and why is it preferred over batch normalization in transformers?",
+    "ground_truth_answer": "Layer normalization computes mean and variance across the feature dimension for each individual sample, unlike batch normalization which normalizes across the batch dimension. This makes it independent of batch size and well-suited for sequence processing, stabilizing training by reducing internal covariate shift.",
+    "expected_doc_id": "transformer_architecture",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "q05",
+    "question": "What are the main components of a transformer encoder block?",
+    "ground_truth_answer": "Each transformer encoder layer contains two sub-layers: a multi-head self-attention mechanism and a position-wise fully connected feed-forward network. A residual connection wraps each sub-layer, followed by layer normalization. The encoder stack consists of N identical layers (N=6 in the original model).",
+    "expected_doc_id": "transformer_architecture",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "q06",
+    "question": "What is a vector database and how does it differ from traditional relational databases?",
+    "ground_truth_answer": "A vector database is a data management system optimized for storing and retrieving high-dimensional vectors. Unlike traditional relational databases that match on exact values, vector databases perform similarity search by finding the closest vectors to a query vector in the embedding space, enabling semantic retrieval.",
+    "expected_doc_id": "vector_databases",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "q07",
+    "question": "How does cosine similarity measure the relationship between two vectors?",
+    "ground_truth_answer": "Cosine similarity measures the cosine of the angle between two vectors: cos(θ) = (A·B) / (||A|| × ||B||). It ranges from -1 to 1, where 1 means same direction, 0 means orthogonal, and -1 means opposite directions. It is especially useful for text similarity since it ignores vector magnitude.",
+    "expected_doc_id": "vector_databases",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "q08",
+    "question": "Explain the HNSW indexing algorithm for approximate nearest neighbor search in vector databases.",
+    "ground_truth_answer": "HNSW constructs a multi-layer graph where nodes represent vectors and edges connect nearby vectors. Top layers have fewer, widely-spaced nodes for coarse navigation, while lower layers are denser. During queries, the algorithm starts at the top layer and greedily navigates to the closest node before descending, achieving >95% recall with sub-millisecond query times.",
+    "expected_doc_id": "vector_databases",
+    "difficulty": "hard"
+  },
+  {
+    "question_id": "q09",
+    "question": "What are the primary use cases for vector databases in modern AI systems?",
+    "ground_truth_answer": "Vector databases serve as the backbone for semantic search engines, power recommendation systems by finding items with similar embeddings, provide context retrieval in RAG pipelines, and support image similarity search, anomaly detection, deduplication, and question-answering systems.",
+    "expected_doc_id": "vector_databases",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "q10",
+    "question": "How does the IVF (Inverted File) index work for vector search and what are its key parameters?",
+    "ground_truth_answer": "IVF partitions the vector space into clusters using k-means clustering, assigning each vector to its nearest centroid. During search, only a subset of clusters nearest to the query are examined. Key parameters are nlist (number of clusters) and nprobe (number of probed clusters), which control the speed-accuracy tradeoff.",
+    "expected_doc_id": "vector_databases",
+    "difficulty": "hard"
+  },
+  {
+    "question_id": "q11",
+    "question": "How does Reciprocal Rank Fusion (RRF) combine dense vector search and sparse BM25 retrieval?",
+    "ground_truth_answer": "Reciprocal Rank Fusion merges ranked lists from dense and sparse retrievers using RRF_score(d) = sum of 1 / (k + rank_r(d)) across retrievers with smoothing constant k (typically 60). Because it uses ranks rather than raw scores, it is scale-invariant and avoids normalizing cosine similarity against unbounded BM25 scores.",
+    "expected_doc_id": "rag_architectures",
+    "difficulty": "hard"
+  },
+  {
+    "question_id": "q12",
+    "question": "What is the difference between Stage 1 candidate generation and Stage 2 reranking in two-stage RAG retrieval?",
+    "ground_truth_answer": "Stage 1 uses a fast bi-encoder or hybrid retriever to fetch top-N candidates (20-50) with sub-50ms latency, while Stage 2 uses a higher-precision cross-encoder or multi-signal scorer to jointly evaluate query-chunk pairs and prune down to the final top-K chunks.",
+    "expected_doc_id": "rag_architectures",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "q13",
+    "question": "What are the tradeoffs between fixed-size chunking, semantic chunking, and parent-child chunking?",
+    "ground_truth_answer": "Fixed-size chunking is fast but can split sentences mid-thought; semantic sentence-window chunking preserves syntactic boundaries and improves faithfulness; parent-child chunking indexes small child sentences for sharp retrieval while returning the larger parent window to the generator.",
+    "expected_doc_id": "rag_architectures",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "q14",
+    "question": "Why must RAG evaluation separate retrieval diagnostics from generation diagnostics?",
+    "ground_truth_answer": "Separating retrieval quality from generation quality lets engineers diagnose whether a wrong answer came from missing context (retriever failure) or hallucination despite having the right context (generator failure).",
+    "expected_doc_id": "llm_evaluation",
+    "difficulty": "easy"
+  },
+  {
+    "question_id": "q15",
+    "question": "How do Token F1 and ROUGE-L complement LLM-as-a-judge metrics in CI pipelines?",
+    "ground_truth_answer": "Token F1 and ROUGE-L compare generated answers against human-written ground-truth references using token overlap and Longest Common Subsequence, providing fast, deterministic, zero-cost regression signals in CI pipelines alongside faithfulness and relevancy.",
+    "expected_doc_id": "llm_evaluation",
+    "difficulty": "medium"
+  },
+  {
+    "question_id": "q16",
+    "question": "Why do production ML teams compute bootstrap confidence intervals and tail latency percentiles like p95?",
+    "ground_truth_answer": "Bootstrap confidence intervals (e.g., 1,000 resamples for 95% CI) show whether improvements on small evaluation sets are statistically meaningful, while tail latency percentiles (p50, p95, p99) per stage enforce production SLA budgets.",
+    "expected_doc_id": "llm_evaluation",
+    "difficulty": "hard"
+  },
+  {
+    "question_id": "q17",
+    "question": "What is the exact release date and pricing of Kubernetes 2.0?",
+    "ground_truth_answer": "I cannot answer based on the provided context.",
+    "expected_doc_id": null,
+    "difficulty": "adversarial"
+  },
+  {
+    "question_id": "q18",
+    "question": "How does PostgreSQL B-tree vacuuming reclaim dead tuples in MVCC transactions?",
+    "ground_truth_answer": "I cannot answer based on the provided context.",
+    "expected_doc_id": null,
+    "difficulty": "adversarial"
+  },
+  {
+    "question_id": "q19",
+    "question": "What chemotherapy dosage protocol is recommended for stage III melanoma?",
+    "ground_truth_answer": "I cannot answer based on the provided context.",
+    "expected_doc_id": null,
+    "difficulty": "adversarial"
+  },
+  {
+    "question_id": "q20",
+    "question": "Which UEFA Champions League team won the 1999 treble?",
+    "ground_truth_answer": "I cannot answer based on the provided context.",
+    "expected_doc_id": null,
+    "difficulty": "adversarial"
+  }
+]
